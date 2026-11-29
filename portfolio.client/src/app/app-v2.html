@@ -1,15 +1,12 @@
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
 <header class="topbar">
   <nav class="nav container" aria-label="Main navigation">
-    <a class="wordmark" href="#top" [attr.aria-label]="(profile?.fullName ?? 'Portfolio') + ' home'" (click)="closeMenu()"><span class="wordmark-icon">n<span>.</span></span><span>{{ profile?.fullName }}<small>SOFTWARE ENGINEER</small></span></a>
+    <a class="wordmark" href="#top" [attr.aria-label]="profile.fullName + ' home'" (click)="closeMenu()"><span class="wordmark-icon">n<span>.</span></span><span>{{ profile.fullName }}<small>SOFTWARE ENGINEER</small></span></a>
     <button class="menu-button" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()"><span></span><span></span></button>
     <div class="nav-links" [class.open]="menuOpen"><a href="#work" (click)="closeMenu()">Work</a><a href="#about" (click)="closeMenu()">About</a><a href="#experience" (click)="closeMenu()">Experience</a><a class="nav-contact" href="#contact" (click)="closeMenu()">Let’s talk <span>↗</span></a></div>
   </nav>
 </header>
 
-@if (loading) { <div class="data-status" role="status">Loading portfolio…</div> }
-@if (loadError) { <div class="data-status data-error" role="alert">{{ loadError }}</div> }
-@if (profile) {
 <main id="top">
   <section class="hero">
     <div class="hero-atmosphere" aria-hidden="true"><span class="hero-blob hero-blob-teal"></span><span class="hero-blob hero-blob-indigo"></span><span class="hero-grid"></span></div>
@@ -83,6 +80,5 @@
 
   <section class="contact" id="contact"><div class="contact-decoration">LET’S MAKE SOMETHING USEFUL <span>✳</span> LET’S MAKE SOMETHING USEFUL <span>✳</span></div><div class="shell contact-inner" data-reveal><p class="eyebrow"><span>05</span> OPEN TO A GOOD CONVERSATION</p><h2>Have a problem<br>worth <em>solving?</em></h2><p class="contact-copy">I’d love to hear what you’re working on. Tell me the challenge and let’s figure out the next step.</p><div class="contact-actions"><button type="button" class="email-button" (click)="copyEmail()"><span>{{ copied ? 'Email copied!' : profile.email }}</span><i>{{ copied ? '✓' : '↗' }}</i></button><div class="social-links"><a [href]="'tel:' + profile.phone">{{ profile.phone }} ↗</a><a href="https://github.com/naveenraj02g-cmyk" target="_blank" rel="noopener">GitHub ↗</a><a href="Naveenraj-G-Resume.pdf" download>Resume ↓</a></div></div></div></section>
 </main>
-}
 
-<footer class="footer"><div class="shell footer-inner"><a href="#top" class="footer-mark">n<span>.</span></a><span>© 2026 {{ profile?.fullName }} · BUILT WITH INTENTION IN {{ profile?.location }}</span><a href="#top">Back up ↑</a></div></footer>
+<footer class="footer"><div class="shell footer-inner"><a href="#top" class="footer-mark">n<span>.</span></a><span>© 2026 {{ profile.fullName }} · BUILT WITH INTENTION IN {{ profile.location }}</span><a href="#top">Back up ↑</a></div></footer>

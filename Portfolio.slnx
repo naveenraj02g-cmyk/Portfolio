@@ -3,5 +3,4 @@
     <Build />
     <Deploy />
   </Project>
-  <Project Path="Portfolio.Server/Portfolio.Server.csproj" />
 </Solution>

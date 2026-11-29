@@ -1,43 +1,13 @@
-import { ChangeDetectorRef, Component, ElementRef, inject, NgZone, OnDestroy, OnInit } from '@angular/core';
-import { environment } from '../environments/environment';
-
-interface PortfolioProject {
-  title: string;
-  category: string;
-  summary: string;
-  metricValue: string;
-  metricLabel: string;
-}
-
-interface PortfolioExperience {
-  company: string;
-  jobTitle: string;
-  period: string;
-  summary: string;
-}
-
-interface PortfolioDetails {
-  fullName: string;
-  roleTitle: string;
-  location: string;
-  summary: string;
-  email: string;
-  phone: string;
-  totalExperienceYears: number;
-  enterpriseApplicationsMaintained: number;
-  skills: string[];
-  projects: PortfolioProject[];
-  experience: PortfolioExperience[];
-}
+import { Component, ElementRef, inject, NgZone, OnDestroy, OnInit } from '@angular/core';
+import { PORTFOLIO_PROFILE, PortfolioDetails } from './portfolio-data';
 
 @Component({
   selector: 'app-root',
   standalone: false,
-  styleUrls: ['./portfolio-theme-v2.css', './portfolio-polish.css', './portrait-depth.css', './hero-layout.css', './hero-motion.css'],
+  styleUrls: ['./portfolio-theme-v2.css', './portfolio-polish.css', './portrait-depth.css', './hero-layout.css', './hero-motion.css', './portfolio-typography.css'],
   templateUrl: './app-v2.html',
 })
 export class App implements OnInit, OnDestroy {
-  private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly zone = inject(NgZone);
   private revealObserver: IntersectionObserver | null = null;
@@ -47,31 +17,15 @@ export class App implements OnInit, OnDestroy {
 
   menuOpen = false;
   copied = false;
-  loading = true;
-  loadError = '';
-  profile: PortfolioDetails | null = null;
+  profile: PortfolioDetails = PORTFOLIO_PROFILE;
 
-  async ngOnInit(): Promise<void> {
-    try {
-      const response = await fetch(`${environment.apiBaseUrl}/portfolio`);
-      if (!response.ok) {
-        throw new Error(`Portfolio request failed with status ${response.status}.`);
-      }
-
-      this.profile = await response.json() as PortfolioDetails;
-    } catch (error) {
-      this.loadError = 'Portfolio details could not be loaded. Please try again later.';
-      console.error('Unable to load portfolio details.', error);
-    } finally {
-      this.loading = false;
-      this.changeDetector.markForCheck();
-      this.revealTimer = window.setTimeout(() => {
-        this.zone.runOutsideAngular(() => {
-          this.observeRevealElements();
-          this.initializeMotionEffects();
-        });
-      }, 0);
-    }
+  ngOnInit(): void {
+    this.revealTimer = window.setTimeout(() => {
+      this.zone.runOutsideAngular(() => {
+        this.observeRevealElements();
+        this.initializeMotionEffects();
+      });
+    }, 0);
   }
 
   ngOnDestroy(): void {
@@ -223,10 +177,6 @@ export class App implements OnInit, OnDestroy {
   }
 
   copyEmail(): void {
-    if (!this.profile) {
-      return;
-    }
-
     navigator.clipboard.writeText(this.profile.email).then(() => {
       this.copied = true;
       window.setTimeout(() => (this.copied = false), 1800);
