@@ -1,0 +1,176 @@
+.hero {
+  padding-inline: clamp(32px, 4vw, 58px);
+}
+
+.hero-copy {
+  min-width: 0;
+  padding-inline: 5px;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 4.7vw, 4.9rem);
+  overflow-wrap: anywhere;
+}
+
+.hero-portrait {
+  perspective: 1200px;
+  perspective-origin: 50% 45%;
+}
+
+.portrait-art {
+  min-height: 475px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 50% 46%, rgba(105, 119, 255, .26), transparent 49%);
+}
+
+.portrait-grid {
+  inset: 14px 0;
+}
+
+.portrait-frame {
+  width: min(72%, 340px);
+  aspect-ratio: .82;
+  margin: 18px 0 0;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 14px 16px 0 -7px rgba(116, 227, 220, .8), 27px 29px 0 -16px rgba(91, 105, 239, .9), 0 40px 72px rgba(0, 0, 0, .4);
+  transform: rotateY(-9deg) rotateX(3deg) rotateZ(-1deg);
+  transform-style: preserve-3d;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease;
+  animation: portrait-rise .85s ease both;
+}
+
+.hero-portrait:hover .portrait-frame {
+  box-shadow: 19px 22px 0 -7px rgba(116, 227, 220, .88), 36px 39px 0 -16px rgba(91, 105, 239, .95), 0 52px 84px rgba(0, 0, 0, .44);
+  transform: rotateY(-2deg) rotateX(1deg) rotateZ(0) translateY(-5px);
+}
+
+.portrait-frame img {
+  object-position: center 18%;
+  border-radius: inherit;
+}
+
+.portrait-frame figcaption {
+  padding: 38px 20px 20px;
+}
+
+.portrait-frame figcaption strong {
+  overflow-wrap: anywhere;
+}
+
+.portrait-footer {
+  flex-wrap: wrap;
+  padding-inline: 6px;
+  line-height: 1.7;
+}
+
+@keyframes portrait-rise {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 940px) {
+  .hero {
+    padding-inline: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.85rem, 4.7vw, 4.25rem);
+  }
+
+  .portrait-art {
+    min-height: 430px;
+  }
+
+  .portrait-frame {
+    width: min(76%, 300px);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding-inline: 24px;
+  }
+
+  .hero-copy {
+    padding-inline: 3px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.65rem, 9.5vw, 3.8rem);
+    overflow-wrap: normal;
+  }
+
+  .portrait-art {
+    min-height: 410px;
+  }
+
+  .portrait-frame {
+    width: min(70%, 300px);
+    margin-top: 20px;
+  }
+
+  .portrait-sticker {
+    right: 7%;
+  }
+
+  .portrait-tech-one {
+    left: 7%;
+  }
+
+  .portrait-tech-two {
+    right: 6%;
+  }
+
+  .portrait-tech-three {
+    right: 10%;
+  }
+
+  .portrait-footer {
+    justify-content: center;
+    column-gap: 18px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero {
+    padding-inline: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.45rem, 9.4vw, 2.85rem);
+  }
+
+  .portrait-art {
+    min-height: 370px;
+  }
+
+  .portrait-sticker {
+    right: 4%;
+    padding: 9px 10px;
+  }
+
+  .portrait-tech-one {
+    left: 3%;
+  }
+
+  .portrait-tech-two {
+    right: 2%;
+  }
+
+  .portrait-tech-three {
+    right: 5%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-frame {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}

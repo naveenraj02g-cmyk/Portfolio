@@ -1,0 +1,88 @@
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="wordmark" href="#top" [attr.aria-label]="(profile?.fullName ?? 'Portfolio') + ' home'" (click)="closeMenu()"><span class="wordmark-icon">n<span>.</span></span><span>{{ profile?.fullName }}<small>SOFTWARE ENGINEER</small></span></a>
+    <button class="menu-button" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()"><span></span><span></span></button>
+    <div class="nav-links" [class.open]="menuOpen"><a href="#work" (click)="closeMenu()">Work</a><a href="#about" (click)="closeMenu()">About</a><a href="#experience" (click)="closeMenu()">Experience</a><a class="nav-contact" href="#contact" (click)="closeMenu()">Let’s talk <span>↗</span></a></div>
+  </nav>
+</header>
+
+@if (loading) { <div class="data-status" role="status">Loading portfolio…</div> }
+@if (loadError) { <div class="data-status data-error" role="alert">{{ loadError }}</div> }
+@if (profile) {
+<main id="top">
+  <section class="hero">
+    <div class="hero-atmosphere" aria-hidden="true"><span class="hero-blob hero-blob-teal"></span><span class="hero-blob hero-blob-indigo"></span><span class="hero-grid"></span></div>
+    <div class="hero-inner container">
+    <div class="hero-copy" data-reveal>
+      <p class="eyebrow"><span></span> {{ profile.roleTitle }} <i>—</i> {{ profile.location }}</p>
+      <h1 aria-label="I build software, APIs, dashboards, and integrations that makes work feel easier.">I build <span class="word-rotator" aria-hidden="true"><span>software</span><span>APIs</span><span>dashboards</span><span>integrations</span></span><br>that makes work<br><em>feel easier.</em></h1>
+      <p class="hero-description">I’m {{ profile.fullName }}, a full-stack developer building dependable products, useful APIs and smoother workflows.</p>
+      <div class="hero-actions"><a class="button button-primary" href="#work">See selected work <span>↘</span></a><a class="button button-quiet" href="Naveenraj-G-Resume.pdf" download>Get my resume <span>↓</span></a></div>
+      <div class="hero-footnote"><span class="availability-dot"></span> {{ profile.totalExperienceYears }}+ years turning messy problems into thoughtful software</div>
+    </div>
+    <div class="hero-portrait" aria-label="Portrait and introduction">
+      <div class="portrait-art">
+        <div class="portrait-grid"></div><span class="portrait-coordinate">01 / NAVEENRAJ G</span>
+        <figure class="portrait-frame"><img src="/images/naveenraj-profile.jpg" alt="3D avatar portrait of Naveenraj G" fetchpriority="high"><figcaption><span>FULL-STACK DEVELOPER</span><strong>People first.<br><em>Code with purpose.</em></strong></figcaption></figure>
+        <span class="portrait-sticker">OPEN TO<br>GOOD WORK <i>↗</i></span>
+        <span class="portrait-tech portrait-tech-one">.NET</span><span class="portrait-tech portrait-tech-two">ANGULAR</span><span class="portrait-tech portrait-tech-three">SQL SERVER</span>
+        <span class="portrait-spark">✳</span>
+      </div>
+      <div class="portrait-footer"><span>BASED IN {{ profile.location }}</span><span>BUILDING WITH PURPOSE <i>✳</i></span></div>
+    </div>
+    </div>
+  </section>
+
+  <section class="skills-strip" aria-label="Technologies">
+    <div class="skills-runner">
+      @for (skill of profile.skills; track skill) { <span>{{ skill }}</span><b>✳</b> }
+      @for (skill of profile.skills; track skill) { <span>{{ skill }}</span><b>✳</b> }
+    </div>
+  </section>
+
+  <section class="work shell section" id="work">
+    <div class="section-topline" data-reveal><p class="eyebrow"><span>01</span> SELECTED WORK</p><p class="topline-aside">A few meaningful problems, solved with care.</p></div>
+    <div class="work-heading" data-reveal><h2>Impact, not<br><em>just output.</em></h2><p>From automating time-consuming operations to modernizing the systems behind them, I focus on work that makes a measurable difference.</p></div>
+    <div class="projects">
+      @for (project of profile.projects; track project.title; let index = $index) {
+        <article class="project-card" [class.project-featured]="index === 0" [class.project-api]="index === 1" [class.project-modern]="index === 2" data-reveal>
+          <div class="project-visual">
+            @if (index === 0) {
+              <div class="metric-window"><div class="metric-window-head"><span><i></i><i></i><i></i></span><small>PAYROLL / AUTOMATION</small><b>•••</b></div><div class="metric-window-body"><span class="metric-kicker">{{ project.metricLabel }}</span><strong>{{ project.metricValue }}</strong><div class="metric-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="metric-chart-caption">RECONCILIATION · REPORTING · INTEGRATIONS</span></div></div><span class="visual-stamp">LESS BUSYWORK<br>MORE MOMENTUM <b>↗</b></span>
+            } @else if (index === 1) {
+              <div class="api-window"><div class="api-window-head"><i></i><i></i><i></i><span>CLIENT SANDBOX</span></div><p>POST <b>/api/clients/onboard</b></p><div class="api-result"><span>TESTING TURNAROUND</span><strong>{{ project.metricValue }}</strong><small>Faster feedback. Earlier integrations.</small></div><div class="api-status"><i></i> RESPONSE 200 · SUCCESS</div></div><span class="api-orbit orbit-a"></span><span class="api-orbit orbit-b"></span>
+            } @else {
+              <div class="modernity-shape"><span class="modernity-before">OLD</span><span class="modernity-arrow">↘</span><span class="modernity-after">NEW</span><strong>{{ project.metricValue }}</strong><small>ENTERPRISE APPS<br>MODERNIZED</small></div><div class="modernity-orbit"></div><span class="modernity-note">OLD SYSTEMS.<br>NEW POSSIBILITIES.</span>
+            }
+          </div>
+          <div class="project-copy"><div><p class="project-category">{{ project.category }}</p><h3>{{ project.title }}</h3><p class="project-description">{{ project.summary }}</p></div><span class="project-arrow">↗</span></div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <div class="shell about-layout">
+      <div class="about-heading" data-reveal><p class="eyebrow"><span>02</span> A BIT ABOUT ME</p><h2>Curiosity in.<br><em>Good work out.</em></h2><span class="about-flower">✳</span></div>
+      <div class="about-copy" data-reveal><p class="about-lead">I like making complicated systems feel straightforward—for the people who build them, and the people who use them.</p><p class="about-detail">{{ profile.summary }} I bring a practical mindset, attention to detail and a collaborative approach to every project, from the first conversation through production support.</p><div class="about-numbers"><div><strong>{{ profile.totalExperienceYears }}<i>+</i></strong><span>YEARS IN<br>SOFTWARE</span></div><div><strong>{{ profile.enterpriseApplicationsMaintained }}<i>+</i></strong><span>ENTERPRISE APPS<br>MAINTAINED</span></div><div><strong>25<i>+</i></strong><span>CLIENT<br>SYSTEMS</span></div></div><a class="about-link" href="Naveenraj-G-Resume.pdf" download>More about my background <span>↓</span></a></div>
+    </div>
+  </section>
+
+  <section class="toolkit shell section" aria-label="Skills and tools">
+    <div class="section-topline" data-reveal><p class="eyebrow"><span>03</span> THE TOOLKIT</p><p class="topline-aside">The right tool, for the right reason.</p></div>
+    <div class="toolkit-layout"><h2 data-reveal>My kind<br>of <em>stack.</em></h2><div class="skill-cloud" data-reveal>@for (skill of profile.skills; track skill; let index = $index) { <span [class.skill-emphasis]="index < 2">{{ skill }}<i>↗</i></span> }</div></div>
+  </section>
+
+  <section class="experience section" id="experience">
+    <div class="shell experience-layout">
+      <div class="experience-heading" data-reveal><p class="eyebrow"><span>04</span> EXPERIENCE</p><h2>Built over<br><em>time & teamwork.</em></h2><p>Good products are made by good teams. Here’s where I’ve had the chance to contribute.</p></div>
+      <div class="timeline" data-reveal>@for (role of profile.experience; track role.company; let index = $index) { <article class="timeline-item"><div class="timeline-marker"><span>0{{ index + 1 }}</span><i></i></div><div class="timeline-content"><div class="timeline-meta"><span>{{ role.period }}</span><span>0{{ index + 1 }} / 0{{ profile.experience.length }}</span></div><h3>{{ role.jobTitle }}</h3><h4>{{ role.company }}</h4><p>{{ role.summary }}</p></div></article> }</div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact"><div class="contact-decoration">LET’S MAKE SOMETHING USEFUL <span>✳</span> LET’S MAKE SOMETHING USEFUL <span>✳</span></div><div class="shell contact-inner" data-reveal><p class="eyebrow"><span>05</span> OPEN TO A GOOD CONVERSATION</p><h2>Have a problem<br>worth <em>solving?</em></h2><p class="contact-copy">I’d love to hear what you’re working on. Tell me the challenge and let’s figure out the next step.</p><div class="contact-actions"><button type="button" class="email-button" (click)="copyEmail()"><span>{{ copied ? 'Email copied!' : profile.email }}</span><i>{{ copied ? '✓' : '↗' }}</i></button><div class="social-links"><a [href]="'tel:' + profile.phone">{{ profile.phone }} ↗</a><a href="https://github.com/naveenraj02g-cmyk" target="_blank" rel="noopener">GitHub ↗</a><a href="Naveenraj-G-Resume.pdf" download>Resume ↓</a></div></div></div></section>
+</main>
+}
+
+<footer class="footer"><div class="shell footer-inner"><a href="#top" class="footer-mark">n<span>.</span></a><span>© 2026 {{ profile?.fullName }} · BUILT WITH INTENTION IN {{ profile?.location }}</span><a href="#top">Back up ↑</a></div></footer>

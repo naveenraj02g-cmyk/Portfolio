@@ -1,24 +1,174 @@
-﻿<h1 id="tableLabel">Weather forecast</h1>
+<header class="nav-shell">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="#top" [attr.aria-label]="(profile?.fullName ?? 'Portfolio') + ' home'" (click)="closeMenu()">
+      <span class="brand-mark">NR</span>
+      <span>{{ profile?.fullName }}<small>FULL-STACK DEVELOPER</small></span>
+    </a>
 
-<p>This component demonstrates fetching data from the server.</p>
+    <button class="menu-button" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">
+      <span></span><span></span>
+    </button>
 
-<p *ngIf="!forecasts"><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationangular">https://aka.ms/jspsintegrationangular</a> for more details.</em></p>
+    <div class="nav-links" [class.open]="menuOpen">
+      <a href="#services" (click)="closeMenu()">What I do</a>
+      <a href="#about" (click)="closeMenu()">About</a>
+      <a href="#work" (click)="closeMenu()">Work</a>
+      <a href="#experience" (click)="closeMenu()">Experience</a>
+      <a class="nav-cta" href="#contact" (click)="closeMenu()">Let’s connect <span>↗</span></a>
+    </div>
+  </nav>
+</header>
 
-<table *ngIf="forecasts">
-    <thead>
-        <tr>
-            <th>Date</th>
-            <th>Temp. (C)</th>
-            <th>Temp. (F)</th>
-            <th>Summary</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr *ngFor="let forecast of forecasts">
-            <td>{{ forecast.date }}</td>
-            <td>{{ forecast.temperatureC }}</td>
-            <td>{{ forecast.temperatureF }}</td>
-            <td>{{ forecast.summary }}</td>
-        </tr>
-    </tbody>
-</table>
+@if (loading) {
+  <div class="data-status" role="status">Loading portfolio details…</div>
+}
+@if (loadError) {
+  <div class="data-status data-error" role="alert">{{ loadError }}</div>
+}
+@if (profile) {
+<main id="top">
+  <section class="hero container">
+    <div class="hero-copy" data-reveal>
+      <p class="eyebrow"><span></span> {{ profile.roleTitle }} <i>·</i> {{ profile.location }}</p>
+      <h1>Building <em>reliable</em><br>software for<br>the real world<span class="title-period">.</span></h1>
+      <p class="hero-lede">I turn complex business challenges into dependable digital products—from polished interfaces to scalable .NET services and data-driven backends.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#work">Explore my work <span>↘</span></a>
+        <a class="button button-text" href="Naveenraj-G-Resume.pdf" download>Download CV <span>↓</span></a>
+      </div>
+      <div class="hero-note"><span class="note-line"></span> {{ profile.totalExperienceYears }}+ years making software work better</div>
+    </div>
+
+    <div class="hero-visual" aria-label="Animated software developer illustration">
+      <div class="hero-sun"></div>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-illustration">
+        <div class="illustration-halo"></div>
+        <div class="illustration-head"><span></span></div>
+        <div class="illustration-body"><span>NR</span></div>
+        <div class="illustration-laptop"><i></i><i></i><i></i><strong>&lt;/&gt;</strong></div>
+      </div>
+      <div class="float-chip chip-angular"><span class="chip-icon">A</span> Angular</div>
+      <div class="float-chip chip-dotnet"><span class="chip-icon">C#</span> .NET <i>✦</i></div>
+      <div class="code-card"><span><i></i><i></i><i></i> profile.ts</span><code><b>const</b> developer = {{ '{' }}<br>&nbsp; craft: <em>'full-stack'</em>,<br>&nbsp; focus: <em>'impact'</em><br>{{ '}' }};</code><div class="code-cursor"></div></div>
+      <div class="visual-caption"><span>01 / 04</span><span>CURIOUS BY NATURE · BUILDER BY CHOICE</span></div>
+    </div>
+  </section>
+
+  <section class="ticker" aria-label="Technologies I work with">
+    <div class="ticker-track">
+      @for (skill of profile.skills; track skill) { <span>{{ skill }}</span><b>✳</b> }
+      @for (skill of profile.skills; track skill) { <span>{{ skill }}</span><b>✳</b> }
+    </div>
+  </section>
+
+  <section class="services section container" id="services">
+    <div class="section-heading" data-reveal>
+      <div><p class="section-label"><span>01</span> What I do</p><h2>Thoughtful solutions.<br><em>From front to back.</em></h2></div>
+      <p class="section-intro">Good software is more than code. It’s a thoughtful answer to a real problem, built to last.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service-card" data-reveal>
+        <div class="service-icon icon-code">&lt;/&gt;</div><span class="service-number">01</span>
+        <h3>Full-stack<br>development</h3><p>Reliable .NET APIs and services, built with C#, ASP.NET Core, EF Core and a focus on maintainable architecture.</p>
+        <a href="#work">See the work <span>↗</span></a>
+      </article>
+      <article class="service-card service-featured" data-reveal>
+        <div class="service-icon icon-ui">▧</div><span class="service-number">02</span>
+        <h3>Modern<br>interfaces</h3><p>Responsive, accessible interfaces crafted with thoughtful interactions, clear visual hierarchy and modern frontend tools.</p>
+        <a href="#work">See the work <span>↗</span></a>
+      </article>
+      <article class="service-card" data-reveal>
+        <div class="service-icon icon-data">◉</div><span class="service-number">03</span>
+        <h3>Data &<br>integrations</h3><p>SQL Server performance, REST API integrations and workflow automation that take repetitive work off people’s hands.</p>
+        <a href="#work">See the work <span>↗</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <div class="container about-inner">
+      <div class="about-visual" data-reveal>
+        <div class="about-sun"></div><div class="about-ring ring-a"></div><div class="about-ring ring-b"></div>
+        <div class="about-avatar"><span class="avatar-head"></span><span class="avatar-body">NR</span></div>
+        <span class="orbit-label label-one">C# · .NET</span><span class="orbit-label label-two">ANGULAR</span><span class="orbit-label label-three">SQL SERVER</span>
+        <div class="about-sticker">BUILT<br>WITH<br>CARE <span>✳</span></div>
+      </div>
+      <div class="about-copy" data-reveal>
+        <p class="section-label section-label-light"><span>02</span> A little about me</p>
+        <h2>Hi, I’m {{ profile.fullName }}.<br>I make <em>complex things</em><br>feel simple.</h2>
+        <p class="about-description">{{ profile.summary }} I enjoy collaborating with people, untangling tricky problems and leaving every system a little better than I found it.</p>
+        <div class="about-stats">
+          <div><strong>{{ profile.totalExperienceYears }}<i>+</i></strong><span>Years building<br>software</span></div>
+          <div><strong>{{ profile.enterpriseApplicationsMaintained }}<i>+</i></strong><span>Enterprise apps<br>maintained</span></div>
+        </div>
+        <a class="button button-light" href="Naveenraj-G-Resume.pdf" download>More about me <span>↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolkit section container" id="toolkit">
+    <div class="toolkit-heading" data-reveal><p class="section-label"><span>03</span> My toolkit</p><h2>The tools behind<br><em>the solutions.</em></h2><p>Always learning, always choosing the right tool for the job.</p></div>
+    <div class="toolkit-grid" data-reveal>
+      @for (skill of profile.skills; track skill; let index = $index) {
+        <div class="tool-chip"><span class="tool-symbol">{{ skill.slice(0, 1) }}</span><span>{{ skill }}</span><small>{{ index < 3 ? 'CORE' : 'TOOLKIT' }}</small></div>
+      }
+    </div>
+  </section>
+
+  <section class="work section" id="work">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div><p class="section-label"><span>04</span> Selected work</p><h2>Real work.<br><em>Measurable impact.</em></h2></div>
+        <p class="section-intro">A few problems I’ve helped solve, and the difference the work made.</p>
+      </div>
+      <div class="project-grid">
+        @for (project of profile.projects; track project.title; let index = $index) {
+          <article class="project-card" [class.project-wide]="index === 0" data-reveal>
+            <div class="project-art" [class.project-art-payroll]="index === 0" [class.project-art-api]="index === 1" [class.project-art-modern]="index === 2">
+              @if (index === 0) {
+                <div class="project-window payroll-window"><div class="window-bar"><i></i><i></i><i></i><span>PAYROLL / RECONCILIATION</span></div><div class="payroll-body"><div class="payroll-sidebar"><b>NR.</b><i></i><i></i><i></i></div><div class="payroll-content"><small>WORKFLOW AUTOMATION</small><strong>{{ project.metricValue }}</strong><span>{{ project.metricLabel }}</span><div class="payroll-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+                <span class="art-orbit orbit-payroll">AUTOMATE · RECONCILE · REPORT</span>
+              } @else if (index === 1) {
+                <div class="api-art-card"><div class="api-art-header"><i></i><i></i><i></i><span>ASP.NET CORE · API SANDBOX</span></div><small>CLIENT ONBOARDING</small><code><b>POST</b> /api/clients/onboard</code><div class="api-art-result"><strong>{{ project.metricValue }}</strong><span>{{ project.metricLabel }}</span></div><span class="api-success">● &nbsp;integration test passed</span></div>
+                <span class="art-floating-label">DESIGNED FOR<br>REAL WORKFLOWS <b>↗</b></span>
+              } @else {
+                <div class="modern-art-orbit"></div><div class="modern-art-card"><span>.NET</span><b>8+</b><small>APPS MODERNIZED</small><div class="modern-art-line"><i></i> LEGACY <b>→</b> MODERN</div></div><span class="modern-tag">BUILT TO SCALE ✳</span>
+              }
+            </div>
+            <div class="project-meta"><div><p>{{ project.category }}</p><h3>{{ project.title }}</h3><p class="project-summary">{{ project.summary }}</p></div><span class="project-arrow">↗</span></div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="experience section" id="experience">
+    <div class="container experience-inner">
+      <div class="experience-heading" data-reveal><p class="section-label"><span>05</span> The journey so far</p><h2>Learning by<br><em>building.</em></h2><p>Good work comes from good teams, thoughtful collaboration and staying curious.</p></div>
+      <div class="timeline" data-reveal>
+        @for (role of profile.experience; track role.company; let index = $index) {
+          <article class="timeline-item"><div class="timeline-marker"><span>0{{ index + 1 }}</span><i></i></div><div class="timeline-date">{{ role.period }}</div><div class="timeline-detail"><h3>{{ role.jobTitle }}</h3><h4>{{ role.company }}</h4><p>{{ role.summary }}</p><span class="timeline-index">0{{ index + 1 }} / 0{{ profile.experience.length }}</span></div></article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-decoration">LET’S BUILD SOMETHING GOOD <span>✳</span> LET’S BUILD SOMETHING GOOD <span>✳</span></div>
+    <div class="container contact-inner" data-reveal>
+      <p class="section-label section-label-light"><span>06</span> Have something in mind?</p>
+      <h2>Let’s make your<br><em>next idea real.</em></h2>
+      <p class="contact-intro">Have a challenge, a role, or just want to talk about good software? My inbox is open.</p>
+      <div class="contact-bottom">
+        <button type="button" class="email-button" (click)="copyEmail()"><span>{{ copied ? 'Email copied!' : profile.email }}</span><i>{{ copied ? '✓' : '↗' }}</i></button>
+        <div class="social-links"><a [href]="'tel:' + profile.phone">{{ profile.phone }} ↗</a><a href="https://github.com/naveenraj02g-cmyk" target="_blank" rel="noopener">GitHub ↗</a><a href="Naveenraj-G-Resume.pdf" download>Download resume ↓</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+}
+
+<footer class="footer">
+  <div class="container footer-inner"><a class="footer-brand" href="#top">NR<span>✳</span></a><span>© 2026 {{ profile?.fullName }} · MADE WITH CURIOSITY IN {{ profile?.location }}</span><a href="#top">Back to top ↑</a></div>
+</footer>

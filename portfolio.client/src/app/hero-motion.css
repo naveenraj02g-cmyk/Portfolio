@@ -1,0 +1,238 @@
+.scroll-progress {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 auto;
+  height: 3px;
+  pointer-events: none;
+}
+
+.scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #2dd4bf;
+  box-shadow: 0 0 12px rgba(45, 212, 191, .45);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.topbar {
+  background: rgba(15, 23, 42, .88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero {
+  background: #0f172a;
+}
+
+.hero::after {
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 62%, rgba(15, 23, 42, .96));
+}
+
+.hero-inner.container {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(8px, 1.5vh, 18px);
+  padding-bottom: 30px;
+}
+
+.hero-atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-blob {
+  position: absolute;
+  width: clamp(260px, 38vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(88px);
+  opacity: .18;
+  will-change: transform;
+}
+
+.hero-blob-teal {
+  top: 4%;
+  left: 40%;
+  background: radial-gradient(circle, #2dd4bf 0%, rgba(45, 212, 191, .15) 48%, transparent 72%);
+  animation: blob-drift-teal 24s ease-in-out infinite alternate;
+}
+
+.hero-blob-indigo {
+  right: -7%;
+  bottom: -27%;
+  width: clamp(280px, 43vw, 620px);
+  background: radial-gradient(circle, #6366f1 0%, rgba(99, 102, 241, .14) 49%, transparent 73%);
+  animation: blob-drift-indigo 29s ease-in-out infinite alternate;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(148, 163, 184, .11) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, .11) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(circle 230px at var(--pointer-x, -1000px) var(--pointer-y, -1000px), #000 0%, transparent 100%);
+  opacity: .65;
+}
+
+.hero h1 em,
+.word-rotator {
+  color: #2dd4bf;
+}
+
+.word-rotator {
+  display: inline-grid;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.word-rotator > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: word-cycle 5.6s ease-in-out infinite both;
+}
+
+.word-rotator > span:nth-child(2) { animation-delay: 1.4s; }
+.word-rotator > span:nth-child(3) { animation-delay: 2.8s; }
+.word-rotator > span:nth-child(4) { animation-delay: 4.2s; }
+
+.hero-portrait {
+  --photo-tilt-x: 0deg;
+  --photo-tilt-y: 0deg;
+  transform-style: preserve-3d;
+}
+
+.portrait-art {
+  transform-style: preserve-3d;
+}
+
+.portrait-frame {
+  animation: portrait-appear 850ms ease both;
+  transform: rotateX(var(--photo-tilt-y)) rotateY(var(--photo-tilt-x));
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+  will-change: transform;
+}
+
+.hero-portrait:hover .portrait-frame {
+  transform: rotateX(var(--photo-tilt-y)) rotateY(var(--photo-tilt-x));
+}
+
+.portrait-frame figcaption {
+  background: linear-gradient(to top, rgba(15, 23, 42, .98) 0%, rgba(15, 23, 42, .9) 42%, rgba(15, 23, 42, .52) 70%, transparent 100%);
+  transform: translateZ(12px);
+}
+
+.portrait-tech {
+  --badge-depth: 28px;
+  transform: translate3d(0, 0, var(--badge-depth));
+  animation: badge-float 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.portrait-tech-one { --badge-depth: 38px; animation-delay: -.8s; }
+.portrait-tech-two { --badge-depth: 52px; animation-delay: -2.2s; }
+.portrait-tech-three { --badge-depth: 32px; animation-delay: -3.4s; }
+
+.portrait-sticker {
+  --badge-depth: 44px;
+  transform: translate3d(0, 0, var(--badge-depth)) rotate(5deg);
+  animation: badge-float 5.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.button,
+.nav-contact,
+.email-button {
+  translate: var(--magnetic-x, 0px) var(--magnetic-y, 0px);
+  transition: translate 180ms ease-out;
+  will-change: translate;
+}
+
+.button span,
+.nav-contact span,
+.email-button i {
+  transition: transform 180ms ease-out;
+}
+
+.button:hover span,
+.nav-contact:hover span {
+  transform: translate(3px, -2px);
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms cubic-bezier(.2, .7, .2, 1), transform 650ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.is-visible[data-reveal] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card:nth-child(2) { transition-delay: 90ms; }
+.project-card:nth-child(3) { transition-delay: 180ms; }
+
+@keyframes blob-drift-teal {
+  from { transform: translate3d(-4%, -2%, 0) scale(.96); }
+  to { transform: translate3d(8%, 7%, 0) scale(1.06); }
+}
+
+@keyframes blob-drift-indigo {
+  from { transform: translate3d(4%, 4%, 0) scale(1.02); }
+  to { transform: translate3d(-7%, -6%, 0) scale(.96); }
+}
+
+@keyframes word-cycle {
+  0%, 4% { opacity: 0; transform: translateY(10px); }
+  8%, 23% { opacity: 1; transform: translateY(0); }
+  28%, 100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes badge-float {
+  0%, 100% { transform: translate3d(0, 0, var(--badge-depth)); }
+  50% { transform: translate3d(0, -6px, var(--badge-depth)); }
+}
+
+@keyframes portrait-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 700px), (hover: none), (pointer: coarse) {
+  .hero-blob { filter: blur(56px); opacity: .13; animation: none; }
+  .hero-grid { mask-image: none; opacity: .08; }
+  .portrait-frame,
+  .hero-portrait:hover .portrait-frame { transform: none; transition: none; will-change: auto; }
+  .portrait-tech,
+  .portrait-sticker { animation: none; transform: none; will-change: auto; }
+  .button,
+  .nav-contact,
+  .email-button { translate: none; transition: none; will-change: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob,
+  .word-rotator > span,
+  .portrait-tech,
+  .portrait-sticker { animation: none; }
+  .word-rotator > span { opacity: 0; transform: none; }
+  .word-rotator > span:first-child { opacity: 1; }
+  .portrait-frame,
+  .hero-portrait:hover .portrait-frame,
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .button,
+  .nav-contact,
+  .email-button,
+  .button span,
+  .nav-contact span { translate: none; transform: none; transition: none; }
+  .scroll-progress span { will-change: auto; }
+}

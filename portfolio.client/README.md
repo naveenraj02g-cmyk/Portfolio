@@ -2,6 +2,12 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
 
+## Portfolio profile API
+
+The Angular portfolio reads profile, skills, projects, and experience from `GET /api/portfolio` in the ASP.NET backend. In Development, the backend uses `(localdb)\\MSSQLLocalDB` and the `portfolio details` database. On first startup it creates the portfolio tables and seeds the resume details if no profile exists.
+
+For other environments, configure the `ConnectionStrings__PortfolioDatabase` setting with the target SQL Server connection string before starting the backend.
+
 ## Development server
 
 To start a local development server, run:
