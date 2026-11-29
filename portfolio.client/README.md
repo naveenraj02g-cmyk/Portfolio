@@ -43,7 +43,7 @@ The deployed static files, including `index.html`, are written to `dist/portfoli
 
 ## Deploying to Vercel
 
-The repository-root `vercel.json` configures Vercel to install and build this Angular project from `portfolio.client`, publish `portfolio.client/dist/portfolio.client/browser`, and route SPA paths to `index.html`. Keep the Vercel Root Directory set to the repository root so it can read that config. If you instead set the Vercel Root Directory to `portfolio.client`, use `dist/portfolio.client/browser` as the Output Directory and move or adapt the Vercel config accordingly. All portfolio content is bundled into the frontend, so no separate API or database deployment is required.
+Vercel is configured for either project root setting. Keep the Root Directory at the repository root to use the root `vercel.json`, which installs and builds from `portfolio.client`; or set it to `portfolio.client` to use this folder's `vercel.json`, which runs `npm ci` beside the committed `package-lock.json`. Both configurations publish the Angular `browser` output and route SPA paths to `index.html`. All portfolio content is bundled into the frontend, so no separate API or database deployment is required.
 
 ## Running unit tests
 
