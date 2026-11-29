@@ -47,6 +47,7 @@ describe('App', () => {
     await vi.waitFor(() => expect(fixture.componentInstance.profile?.fullName).toBe('Naveenraj G'));
     fixture.detectChanges();
 
+    expect(fetch).toHaveBeenCalledWith('/api/portfolio');
     expect(fixture.nativeElement.textContent).toContain('Full-stack developer with 4+ years of experience.');
     expect(fixture.nativeElement.textContent).toContain('Payroll Integration Pipelines');
     expect(fixture.nativeElement.textContent).toContain('Associate Software Developer');

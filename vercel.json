@@ -1,0 +1,12 @@
+{
+  "framework": "angular",
+  "installCommand": "npm --prefix portfolio.client ci",
+  "buildCommand": "npm --prefix portfolio.client run build",
+  "outputDirectory": "portfolio.client/dist/portfolio.client/browser",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

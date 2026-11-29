@@ -1,4 +1,5 @@
 import { ChangeDetectorRef, Component, ElementRef, inject, NgZone, OnDestroy, OnInit } from '@angular/core';
+import { environment } from '../environments/environment';
 
 interface PortfolioProject {
   title: string;
@@ -52,7 +53,7 @@ export class App implements OnInit, OnDestroy {
 
   async ngOnInit(): Promise<void> {
     try {
-      const response = await fetch('/api/portfolio');
+      const response = await fetch(`${environment.apiBaseUrl}/portfolio`);
       if (!response.ok) {
         throw new Error(`Portfolio request failed with status ${response.status}.`);
       }
