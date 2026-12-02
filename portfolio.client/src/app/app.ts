@@ -1,5 +1,5 @@
-import { Component, ElementRef, inject, NgZone, OnDestroy, OnInit } from '@angular/core';
-import { PORTFOLIO_PROFILE, PortfolioDetails } from './portfolio-data';
+import { Component, ElementRef, inject, NgZone, OnDestroy, OnInit, signal } from '@angular/core';
+import { HERO_AVATAR, PORTFOLIO_PROFILE, PortfolioDetails } from './portfolio-data';
 
 @Component({
   selector: 'app-root',
@@ -16,10 +16,14 @@ export class App implements OnInit, OnDestroy {
   private scrollFrame: number | undefined;
 
   menuOpen = false;
-  copied = false;
+  readonly copied = signal(false);
   profile: PortfolioDetails = PORTFOLIO_PROFILE;
+  readonly avatar = HERO_AVATAR;
+  readonly accessoryReady = signal(false);
+  readonly focusMode = signal(false);
 
   ngOnInit(): void {
+    this.probeAccessory();
     this.revealTimer = window.setTimeout(() => {
       this.zone.runOutsideAngular(() => {
         this.observeRevealElements();
@@ -59,14 +63,22 @@ export class App implements OnInit, OnDestroy {
     this.motionCleanups.push(() => window.removeEventListener('scroll', updateProgress));
     updateProgress();
 
-    const motionAllowed = window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!motionAllowed) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
 
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const hero = host.querySelector<HTMLElement>('.hero');
     const portrait = host.querySelector<HTMLElement>('.portrait-frame');
+    if (hero && portrait) {
+      this.initializeHeadClip(hero, portrait, finePointer);
+    }
+
+    if (!finePointer) {
+      return;
+    }
+
+    this.initializeCursor(host);
     if (hero && portrait) {
       let pointerFrame: number | undefined;
       let pointerX = 0;
@@ -148,6 +160,218 @@ export class App implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Scrubs the head-turn clip. With a mouse, pointer x across the viewport (14%–86%)
+   * maps to clip time 0 → end; on touch screens the portrait's position while scrolling
+   * does the same. After a few idle seconds the gaze drifts on its own, and in focus
+   * mode it locks on the visitor. The clip is fetched whole so every seek is instant.
+   */
+  private initializeHeadClip(hero: HTMLElement, portrait: HTMLElement, finePointer: boolean): void {
+    const video = portrait.querySelector<HTMLVideoElement>('.portrait-clip');
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!video || !this.avatar.clip || connection?.saveData) {
+      return;
+    }
+
+    const abort = new AbortController();
+    let objectUrl: string | undefined;
+    let frame: number | undefined;
+    let visible = true;
+    let duration = 0;
+    let shown = 0;
+    let target = 0;
+    let lastMove = performance.now();
+    let revealed = false;
+
+    const tick = (now: number): void => {
+      frame = undefined;
+      if (!visible || !duration) {
+        return;
+      }
+      const idleFor = now - lastMove;
+      if (portrait.classList.contains('is-focused')) {
+        target = duration / 2;
+      } else if (idleFor > 3500) {
+        const drift = 0.5 + 0.32 * Math.sin((idleFor - 3500) / 1600);
+        target = drift * duration;
+      }
+      shown += (target - shown) * 0.14;
+      if (Math.abs(target - shown) < 0.002) {
+        shown = target;
+      }
+      if (!video.seeking && Math.abs(video.currentTime - shown) > 0.01) {
+        video.currentTime = shown;
+      }
+      frame = window.requestAnimationFrame(tick);
+    };
+    const start = (): void => {
+      if (frame === undefined && visible && duration) {
+        frame = window.requestAnimationFrame(tick);
+      }
+    };
+    const aim = (amount: number): void => {
+      target = Math.min(1, Math.max(0, amount)) * duration;
+      lastMove = performance.now();
+      start();
+    };
+    const handlePointer = (event: PointerEvent): void => {
+      aim((event.clientX / window.innerWidth - 0.14) / 0.72);
+    };
+    const handleScroll = (): void => {
+      // Portrait centre at the bottom of the screen looks left; at the top, right.
+      const bounds = portrait.getBoundingClientRect();
+      const centre = bounds.top + bounds.height / 2;
+      aim((window.innerHeight * 0.9 - centre) / (window.innerHeight * 0.8));
+    };
+    const handleSeeked = (): void => {
+      if (!revealed) {
+        revealed = true;
+        portrait.classList.add('has-clip');
+      }
+    };
+    const handleMetadata = (): void => {
+      duration = Math.max(0, video.duration - 0.05);
+      shown = target = duration / 2;
+      video.currentTime = shown;
+      if (!finePointer) {
+        handleScroll();
+      }
+      start();
+    };
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      start();
+    });
+    visibility.observe(hero);
+
+    video.addEventListener('loadedmetadata', handleMetadata);
+    video.addEventListener('seeked', handleSeeked);
+    if (finePointer) {
+      window.addEventListener('pointermove', handlePointer, { passive: true });
+    } else {
+      window.addEventListener('scroll', handleScroll, { passive: true });
+    }
+
+    fetch(this.avatar.clip, { signal: abort.signal })
+      .then((response) => {
+        // The SPA rewrite answers missing files with index.html, so check the type too.
+        const type = response.headers.get('content-type') ?? '';
+        if (!response.ok || !type.startsWith('video/')) {
+          throw new Error('Head clip unavailable');
+        }
+        return response.blob();
+      })
+      .then((blob) => {
+        objectUrl = URL.createObjectURL(blob);
+        video.src = objectUrl;
+        video.load();
+      })
+      .catch(() => {
+        // No clip (or fetch failed): the still portrait stays as-is.
+      });
+
+    this.motionCleanups.push(() => {
+      abort.abort();
+      visibility.disconnect();
+      video.removeEventListener('loadedmetadata', handleMetadata);
+      video.removeEventListener('seeked', handleSeeked);
+      window.removeEventListener('pointermove', handlePointer);
+      window.removeEventListener('scroll', handleScroll);
+      if (frame !== undefined) {
+        window.cancelAnimationFrame(frame);
+      }
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+      }
+    });
+  }
+
+  /**
+   * Ring-and-dot cursor for mouse users. The dot sits on the pointer, the ring eases
+   * after it, grows over links and buttons, and shows a label from `data-cursor`.
+   */
+  private initializeCursor(host: HTMLElement): void {
+    const cursor = host.querySelector<HTMLElement>('.cursor');
+    const ring = cursor?.querySelector<HTMLElement>('.cursor-ring');
+    const dot = cursor?.querySelector<HTMLElement>('.cursor-dot');
+    const label = cursor?.querySelector<HTMLElement>('.cursor-label');
+    if (!cursor || !ring || !dot || !label) {
+      return;
+    }
+
+    const root = document.documentElement;
+    root.classList.add('has-custom-cursor');
+    let frame: number | undefined;
+    let x = -100;
+    let y = -100;
+    let ringX = x;
+    let ringY = y;
+
+    const tick = (): void => {
+      frame = undefined;
+      ringX += (x - ringX) * 0.24;
+      ringY += (y - ringY) * 0.24;
+      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+      if (Math.abs(x - ringX) > 0.1 || Math.abs(y - ringY) > 0.1) {
+        frame = window.requestAnimationFrame(tick);
+      }
+    };
+    const handleMove = (event: PointerEvent): void => {
+      x = event.clientX;
+      y = event.clientY;
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      cursor.classList.add('is-visible');
+      if (frame === undefined) {
+        frame = window.requestAnimationFrame(tick);
+      }
+    };
+    const handleOver = (event: PointerEvent): void => {
+      const target = (event.target as Element | null)?.closest<HTMLElement>('[data-cursor], a, button');
+      const text = target?.dataset['cursor'] ?? '';
+      label.textContent = text;
+      cursor.classList.toggle('is-hovering', !!target);
+      cursor.classList.toggle('has-label', !!text);
+      cursor.classList.toggle('on-light', this.isOnLightBackground(event.target as Element | null));
+    };
+    const handleLeave = (): void => cursor.classList.remove('is-visible');
+    const handleDown = (): void => cursor.classList.add('is-pressed');
+    const handleUp = (): void => cursor.classList.remove('is-pressed');
+
+    window.addEventListener('pointermove', handleMove, { passive: true });
+    document.addEventListener('pointerover', handleOver, { passive: true });
+    document.documentElement.addEventListener('pointerleave', handleLeave);
+    window.addEventListener('pointerdown', handleDown, { passive: true });
+    window.addEventListener('pointerup', handleUp, { passive: true });
+    this.motionCleanups.push(() => {
+      root.classList.remove('has-custom-cursor');
+      window.removeEventListener('pointermove', handleMove);
+      document.removeEventListener('pointerover', handleOver);
+      document.documentElement.removeEventListener('pointerleave', handleLeave);
+      window.removeEventListener('pointerdown', handleDown);
+      window.removeEventListener('pointerup', handleUp);
+      if (frame !== undefined) {
+        window.cancelAnimationFrame(frame);
+      }
+    });
+  }
+
+  /** True when the first solid background behind `element` is light, so the cursor turns dark. */
+  private isOnLightBackground(element: Element | null): boolean {
+    for (let node = element; node; node = node.parentElement) {
+      const match = getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
+      if (!match) {
+        continue;
+      }
+      const [r, g, b, alpha = '1'] = match;
+      if (Number(alpha) < 0.5) {
+        continue;
+      }
+      return (0.2126 * Number(r) + 0.7152 * Number(g) + 0.0722 * Number(b)) / 255 > 0.6;
+    }
+    return false;
+  }
+
   private observeRevealElements(): void {
     const elements = this.elementRef.nativeElement.querySelectorAll<HTMLElement>('[data-reveal]');
     if (typeof IntersectionObserver === 'undefined') {
@@ -168,6 +392,17 @@ export class App implements OnInit, OnDestroy {
     elements.forEach((element) => this.revealObserver?.observe(element));
   }
 
+  /** Shows the focus-mode toggle only if the accessory image actually exists. */
+  private probeAccessory(): void {
+    const probe = new Image();
+    probe.onload = () => this.accessoryReady.set(true);
+    probe.src = this.avatar.accessory.src;
+  }
+
+  toggleFocus(): void {
+    this.focusMode.update((on) => !on);
+  }
+
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
   }
@@ -178,8 +413,8 @@ export class App implements OnInit, OnDestroy {
 
   copyEmail(): void {
     navigator.clipboard.writeText(this.profile.email).then(() => {
-      this.copied = true;
-      window.setTimeout(() => (this.copied = false), 1800);
+      this.copied.set(true);
+      window.setTimeout(() => this.copied.set(false), 1800);
     });
   }
 }

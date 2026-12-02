@@ -84,3 +84,29 @@ export const PORTFOLIO_PROFILE: PortfolioDetails = {
     },
   ],
 };
+
+/**
+ * Hero avatar. `still` shows on load, on touch screens and for reduced motion.
+ * `clip` is a short muted MP4 of the head turning from left (first frame) to right
+ * (last frame) at an even speed with a static camera. It is never played: the cursor
+ * scrubs it. If the clip is missing the still simply stays.
+ */
+export const HERO_AVATAR = {
+  still: '/images/naveenraj-profile.jpg',
+  clip: '/images/avatar-turn.mp4',
+  alt: 'Portrait of Naveenraj G',
+  /**
+   * Focus mode: an accessory (headphones, glasses…) dropped onto the avatar while the
+   * head locks on the visitor. Use a PNG with transparency (`blend: 'normal'`) or an
+   * image on pure black (`blend: 'screen'`). Line it up with the clip's middle frame
+   * using top/left/width, given as % of the portrait frame. The toggle stays hidden
+   * until the image exists.
+   */
+  accessory: {
+    src: '/images/avatar-focus.png',
+    blend: 'normal' as 'normal' | 'screen',
+    top: '-2%',
+    left: '12%',
+    width: '76%',
+  },
+} as const;

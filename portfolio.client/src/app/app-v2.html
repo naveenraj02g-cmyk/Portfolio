@@ -1,3 +1,4 @@
+<div class="cursor" aria-hidden="true"><span class="cursor-ring"><b class="cursor-label"></b></span><span class="cursor-dot"></span></div>
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
 <header class="topbar">
   <nav class="nav container" aria-label="Main navigation">
@@ -20,8 +21,8 @@
     </div>
     <div class="hero-portrait" aria-label="Portrait and introduction">
       <div class="portrait-art">
-        <div class="portrait-grid"></div><span class="portrait-coordinate">01 / NAVEENRAJ G</span>
-        <figure class="portrait-frame"><img src="/images/naveenraj-profile.jpg" alt="3D avatar portrait of Naveenraj G" fetchpriority="high"><figcaption><span>FULL-STACK DEVELOPER</span><strong>People first.<br><em>Code with purpose.</em></strong></figcaption></figure>
+        <div class="portrait-grid"></div><span class="portrait-coordinate">01 / NAVEENRAJ G</span>@if (accessoryReady()) {<button class="focus-toggle" type="button" [attr.aria-pressed]="focusMode()" (click)="toggleFocus()"><i></i>{{ focusMode() ? 'Focus on' : 'Focus mode' }}</button>}
+        <figure class="portrait-frame" [class.is-focused]="focusMode()"><img [src]="avatar.still" [alt]="avatar.alt" fetchpriority="high"><video class="portrait-clip" muted playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>@if (accessoryReady()) {<img class="portrait-accessory" [src]="avatar.accessory.src" alt="" aria-hidden="true" [style.top]="avatar.accessory.top" [style.left]="avatar.accessory.left" [style.width]="avatar.accessory.width" [style.mix-blend-mode]="avatar.accessory.blend">}<figcaption><span>FULL-STACK DEVELOPER</span><strong>People first.<br><em>Code with purpose.</em></strong></figcaption></figure>
         <span class="portrait-sticker">OPEN TO<br>GOOD WORK <i>↗</i></span>
         <span class="portrait-tech portrait-tech-one">.NET</span><span class="portrait-tech portrait-tech-two">ANGULAR</span><span class="portrait-tech portrait-tech-three">SQL SERVER</span>
         <span class="portrait-spark">✳</span>
@@ -43,7 +44,7 @@
     <div class="work-heading" data-reveal><h2>Impact, not<br><em>just output.</em></h2><p>From automating time-consuming operations to modernizing the systems behind them, I focus on work that makes a measurable difference.</p></div>
     <div class="projects">
       @for (project of profile.projects; track project.title; let index = $index) {
-        <article class="project-card" [class.project-featured]="index === 0" [class.project-api]="index === 1" [class.project-modern]="index === 2" data-reveal>
+        <article class="project-card" data-cursor="View" [class.project-featured]="index === 0" [class.project-api]="index === 1" [class.project-modern]="index === 2" data-reveal>
           <div class="project-visual">
             @if (index === 0) {
               <div class="metric-window"><div class="metric-window-head"><span><i></i><i></i><i></i></span><small>PAYROLL / AUTOMATION</small><b>•••</b></div><div class="metric-window-body"><span class="metric-kicker">{{ project.metricLabel }}</span><strong>{{ project.metricValue }}</strong><div class="metric-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="metric-chart-caption">RECONCILIATION · REPORTING · INTEGRATIONS</span></div></div><span class="visual-stamp">LESS BUSYWORK<br>MORE MOMENTUM <b>↗</b></span>
@@ -78,7 +79,7 @@
     </div>
   </section>
 
-  <section class="contact" id="contact"><div class="contact-decoration">LET’S MAKE SOMETHING USEFUL <span>✳</span> LET’S MAKE SOMETHING USEFUL <span>✳</span></div><div class="shell contact-inner" data-reveal><p class="eyebrow"><span>05</span> OPEN TO A GOOD CONVERSATION</p><h2>Have a problem<br>worth <em>solving?</em></h2><p class="contact-copy">I’d love to hear what you’re working on. Tell me the challenge and let’s figure out the next step.</p><div class="contact-actions"><button type="button" class="email-button" (click)="copyEmail()"><span>{{ copied ? 'Email copied!' : profile.email }}</span><i>{{ copied ? '✓' : '↗' }}</i></button><div class="social-links"><a [href]="'tel:' + profile.phone">{{ profile.phone }} ↗</a><a href="https://github.com/naveenraj02g-cmyk" target="_blank" rel="noopener">GitHub ↗</a><a href="Naveenraj-G-Resume.pdf" download>Resume ↓</a></div></div></div></section>
+  <section class="contact" id="contact"><div class="contact-decoration">LET’S MAKE SOMETHING USEFUL <span>✳</span> LET’S MAKE SOMETHING USEFUL <span>✳</span></div><div class="shell contact-inner" data-reveal><p class="eyebrow"><span>05</span> OPEN TO A GOOD CONVERSATION</p><h2>Have a problem<br>worth <em>solving?</em></h2><p class="contact-copy">I’d love to hear what you’re working on. Tell me the challenge and let’s figure out the next step.</p><div class="contact-actions"><button type="button" class="email-button" data-cursor="Copy" (click)="copyEmail()"><span>{{ copied() ? 'Email copied!' : profile.email }}</span><i>{{ copied() ? '✓' : '↗' }}</i></button><div class="social-links"><a [href]="'tel:' + profile.phone">{{ profile.phone }} ↗</a><a href="https://github.com/naveenraj02g-cmyk" target="_blank" rel="noopener">GitHub ↗</a><a href="Naveenraj-G-Resume.pdf" download>Resume ↓</a></div></div></div></section>
 </main>
 
 <footer class="footer"><div class="shell footer-inner"><a href="#top" class="footer-mark">n<span>.</span></a><span>© 2026 {{ profile.fullName }} · BUILT WITH INTENTION IN {{ profile.location }}</span><a href="#top">Back up ↑</a></div></footer>

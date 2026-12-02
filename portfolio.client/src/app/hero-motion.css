@@ -236,3 +236,110 @@
   .nav-contact span { translate: none; transform: none; transition: none; }
   .scroll-progress span { will-change: auto; }
 }
+
+/* Cursor-scrubbed head-turn clip, layered over the still */
+.portrait-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 19%;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+
+.portrait-frame.has-clip .portrait-clip {
+  opacity: 1;
+}
+
+.portrait-frame figcaption {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-clip {
+    display: none;
+  }
+}
+
+/* Focus mode: accessory drops onto the avatar */
+.portrait-accessory {
+  position: absolute;
+  z-index: 1;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-70px) scale(.96);
+  transition: opacity 420ms ease, transform 720ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.portrait-frame.is-focused .portrait-accessory {
+  opacity: 1;
+  transform: none;
+}
+
+.focus-toggle {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  background: rgba(25, 34, 54, .85);
+  color: #eaf1ff;
+  font: inherit;
+  font-size: .55rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease, box-shadow .25s ease, transform .2s ease;
+}
+
+.focus-toggle i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #74e3dc;
+  box-shadow: 0 0 0 3px rgba(116, 227, 220, .2);
+}
+
+.focus-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.focus-toggle:active {
+  transform: scale(.94);
+}
+
+.focus-toggle[aria-pressed='true'] {
+  background: #74e3dc;
+  color: #172131;
+  box-shadow: 0 0 24px rgba(116, 227, 220, .55);
+}
+
+.focus-toggle[aria-pressed='true'] i {
+  background: #4d5ce2;
+  box-shadow: 0 0 0 3px rgba(77, 92, 226, .25);
+}
+
+.focus-toggle:focus-visible {
+  outline: 2px solid #74e3dc;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-accessory {
+    transition: opacity 200ms ease;
+    transform: none;
+  }
+}
